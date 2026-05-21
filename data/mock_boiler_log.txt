@@ -1,0 +1,56 @@
+========================================================================
+EAST REGIONAL INDUSTRIAL CLUSTER - BOILER ROOM OPERATIONAL LOG
+========================================================================
+Facility: Apex Paper & Pulp Co. (Facility ID: APEX-PP-04)
+Unit: Water-tube Steam Boiler #2 (Rated 50 t/h superheated steam)
+Date: 2026-05-20
+Shift: Night Shift (22:00 - 06:00)
+Operator: J. Vance
+
+------------------------------------------------------------------------
+PROCESS STREAM MONITORING
+------------------------------------------------------------------------
+22:15 - Boiler warm start completed. Main combustion chamber fired with pulverized coal. Coal feed rate set to 4.2 t/h. Flue gas damper at 45% position.
+23:30 - Standard monitoring parameters recorded:
+  - Feedwater Inlet Stream (FW-01):
+    Mass Flow Rate: 42.5 metric tons per hour (t/h)
+    Temperature: 220 °F (104.4 °C)
+    Pressure: 45 bar (4.5 MPa)
+    Substance: Treated Feedwater (Liquid phase)
+  - Main Steam Outlet Stream (MS-02):
+    Mass Flow Rate: 39.8 metric tons per hour (t/h)
+    Temperature: 725 °F (385.0 °C)
+    Pressure: 40 bar (4.0 MPa)
+    Substance: Superheated Steam (Vapor phase)
+  - Continuous Blowdown Stream (BD-03):
+    Mass Flow Rate: 1.5 metric tons per hour (t/h)
+    Temperature: 482 °F
+    Pressure: 42 bar
+    Substance: High-TDS Boiler Water (Liquid phase)
+  - Combustion Air Intake (AIR-01):
+    Mass Flow Rate: 52.0 metric tons per hour (t/h)
+    Temperature: 77 °F
+    Pressure: 1.01 bar (Atmospheric)
+    Substance: Air (Gaseous)
+  - Flue Gas Stack Exhaust (FG-02):
+    Mass Flow Rate: 55.4 metric tons per hour (t/h)
+    Temperature: 320 °F (160 °C)
+    Pressure: 1.02 bar
+    Substance: Combustion Flue Gas (Gaseous phase)
+
+------------------------------------------------------------------------
+WATER CHEMISTRY & TREATMENT LOG
+------------------------------------------------------------------------
+01:15 - Lab sample pulled from blowdown line.
+  - pH: 9.8 (within standard operating range of 9.5-10.5)
+  - Total Dissolved Solids (TDS): 2150 ppm (elevated, target is < 2000 ppm)
+  - Silica (SiO2): 12.5 mg/L (warning limit is 15 mg/L)
+  - Phosphate Dosing Rate: 120 mL/min of 10% TSP solution.
+Action: Increased blowdown rate slightly from 1.2 t/h to 1.5 t/h to control TDS build-up.
+
+------------------------------------------------------------------------
+OPERATOR OBSERVATIONS & MECHANICAL NOTES
+------------------------------------------------------------------------
+03:40 - Noticed audible steam hiss near the rear header safety valve flange. Thermal imaging indicates a minor packing leak on valve V-204. Feedwater flow rate (42.5 t/h) is currently higher than the sum of the steam output (39.8 t/h) and blowdown (1.5 t/h), showing a net difference of 1.2 t/h (some loss is normal, but this difference suggests the safety valve leak is worsening or there is an unmetered boiler tube leak). Recommend maintenance inspect flange V-204 at next scheduled shutdown.
+05:15 - Flue gas exit temperature is stable around 320 °F. Economizer exergy capture efficiency is acceptable but showing slight fouling (combustion chamber temperature is 1850 °F, stack temperature should be closer to 300 °F). Coal moisture content is high today due to recent rains, requiring auxiliary gas burner support for about 15 minutes to stabilize the bed.
+========================================================================

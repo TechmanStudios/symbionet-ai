@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-05-21T05:26:04Z",
+  "target_facility_id": "APEX-PP-04",
+  "monthly_projections": {
+    "May_2026": 14440.23,
+    "June_2026": 13216.88,
+    "July_2026": 12244.86,
+    "August_2026": 12628.55
+  },
+  "total_simulated_revenue_usd": 52530.52,
+  "agent_logs": [
+    {
+      "agent_name": "Thermodynamic Ingestion Agent",
+      "duration_seconds": 0.0,
+      "iterations_required": 1,
+      "tokens_consumed": 412,
+      "status": "Success"
+    },
+    {
+      "agent_name": "Systemic Optimization Agent",
+      "duration_seconds": 0.0,
+      "iterations_required": 3,
+      "tokens_consumed": 1845,
+      "status": "Self_Correction_Triggered_Loop"
+    },
+    {
+      "agent_name": "Commercial Negotiation Agent",
+      "duration_seconds": 0.0,
+      "iterations_required": 1,
+      "tokens_consumed": 980,
+      "status": "Approved"
+    },
+    {
+      "agent_name": "Systemic Optimization Agent",
+      "duration_seconds": 0.0,
+      "iterations_required": 2,
+      "tokens_consumed": 1230,
+      "status": "Self_Correction_Triggered_Loop"
+    },
+    {
+      "agent_name": "Commercial Negotiation Agent",
+      "duration_seconds": 0.0,
+      "iterations_required": 1,
+      "tokens_consumed": 980,
+      "status": "Approved"
+    }
+  ]
+}

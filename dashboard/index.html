@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SymbioNet AI — Telemetry Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=VT323&display=swap" rel="stylesheet">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background overlay details -->
+  <div class="bg-gradient-glow" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <span class="logo-mark">⚡</span>
+        <div>
+          <h1 class="brand-title">SymbioNet <span class="cyan-text">AI</span></h1>
+          <p class="brand-subtitle">Autonomous Industrial Ecology Orchestrator</p>
+        </div>
+      </div>
+      <div class="orchestrator-status">
+        <span class="pulse-indicator"></span>
+        <span class="status-label">System State: <strong id="system-status-text" class="green-text">Active & Idle</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-grid">
+    
+    <!-- STATS COUNTER ROW -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Total Exergy Ingested</p>
+        <h3 id="stat-total-exergy" class="stat-value">396.8 kW</h3>
+        <p class="stat-meta">From 2 waste streams</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Identified Utility Savings</p>
+        <h3 id="stat-total-savings" class="stat-value">$222,208 /yr</h3>
+        <p class="stat-meta">Based on $0.07/kWh cost</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Total Proposed CapEx</p>
+        <h3 id="stat-total-capex" class="stat-value">$2,070,000</h3>
+        <p class="stat-meta">Piping & heat exchangers</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Average ROI Payback</p>
+        <h3 id="stat-avg-payback" class="stat-value">9.31 yrs</h3>
+        <p class="stat-meta">Weighted by exergy</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Active Symbiotic Links</p>
+        <h3 id="stat-active-links" class="stat-value">2 / 2</h3>
+        <p class="stat-meta">100% matches pre-filtered</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WORKSPACE -->
+    <section class="workspace-section">
+      
+      <!-- Input Console (Left Panel) -->
+      <div class="card console-card">
+        <div class="card-header">
+          <h2 class="card-title">⚙️ Operational Log Ingestion</h2>
+          <div class="preset-selector">
+            <label for="log-preset">Preset:</label>
+            <select id="log-preset">
+              <option value="default">Apex Paper & Pulp Co. (Default)</option>
+              <option value="warning">Boiler Room #2 (Leak Alert)</option>
+              <option value="empty">Clear Console</option>
+            </select>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">Paste raw, unstructured boiler logs below. The multi-agent pipeline will run ingestion standardization, mass balance, exergy calculations, sink matching, and pitch compilation.</p>
+          <textarea id="log-input" class="log-textarea" placeholder="Paste boiler room log here..."></textarea>
+          <button id="run-pipeline-btn" class="btn btn-primary">
+            <span class="btn-icon">⚡</span> Run Multi-Agent Pipeline
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry Output Feed (Right Panel) -->
+      <div class="card telemetry-card">
+        <div class="card-header">
+          <h2 class="card-title">📡 Live Agent Telemetry Stream</h2>
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="ingest-tab">1. Ingestion Agent</button>
+            <button class="tab-btn" data-tab="optimize-tab">2. Optimization Agent</button>
+            <button class="tab-btn" data-tab="negotiate-tab">3. B2B Negotiation</button>
+            <button class="tab-btn" data-tab="telemetry-tab">4. System Telemetry</button>
+          </div>
+        </div>
+        <div class="card-body tab-content-container">
+          
+          <!-- Ingestion Tab -->
+          <div id="ingest-tab" class="tab-content active">
+            <div class="agent-profile">
+              <span class="agent-avatar">🤖 Ingestion</span>
+              <div>
+                <h4>ThermodynamicIngestionAgent</h4>
+                <p class="agent-action">Checks mass flow conservation, parses logs, and normalizes variables to SI units.</p>
+              </div>
+            </div>
+            <div id="ingest-output" class="console-output">
+              <!-- Ingestion live feed JSON/logs -->
+            </div>
+          </div>
+
+          <!-- Optimization Tab -->
+          <div id="optimize-tab" class="tab-content">
+            <div class="agent-profile">
+              <span class="agent-avatar">🧬 Optimization</span>
+              <div>
+                <h4>SystemicOptimizationAgent</h4>
+                <p class="agent-action">Applies Second Law filter, calculates thermal exergy rate (kW), queries regional sinks.</p>
+              </div>
+            </div>
+            <div id="optimize-output" class="console-output">
+              <!-- Optimization live feed -->
+            </div>
+          </div>
+
+          <!-- Negotiation Tab -->
+          <div id="negotiate-tab" class="tab-content">
+            <div class="agent-profile">
+              <span class="agent-avatar">💼 B2B Negotiation</span>
+              <div>
+                <h4>CommercialNegotiationAgent</h4>
+                <p class="agent-action">Calculates project CapEx, annual utility offsets, payback, and drafts outreach proposals.</p>
+              </div>
+            </div>
+            <div id="negotiate-output" class="console-output">
+              <!-- Negotiation live feed -->
+            </div>
+          </div>
+
+          <!-- Telemetry Tab -->
+          <div id="telemetry-tab" class="tab-content">
+            <div class="agent-profile">
+              <span class="agent-avatar">📊 Telemetry</span>
+              <div>
+                <h4>SymbioNetTelemetryCore</h4>
+                <p class="agent-action">Monitors system performance, calculates seasonal dead-state variances, and exports compliance JSON reports.</p>
+              </div>
+            </div>
+            <div id="telemetry-output" class="console-output">
+              <!-- Telemetry JSON compliance report -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CHARTS SECTION -->
+    <section class="charts-section">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">📊 Recoverable Exergy per Stream</h2>
+        </div>
+        <div class="card-body chart-body">
+          <canvas id="exergyChart"></canvas>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">📈 CapEx vs. Annual Savings (5-Yr Projection)</h2>
+        </div>
+        <div class="card-body chart-body">
+          <canvas id="roiChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 SymbioNet AI · Built for the Google XPRIZE Hackathon</p>
+      <div class="api-status">
+        <span class="status-dot green"></span>
+        <span>Gemini API: Simulated Offline Mode</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
